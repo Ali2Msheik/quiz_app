@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        margin: 2rem;
+        background-color: rgb(20, 19, 75);
+        color: white;
+      }
+      .title h1 {
+        color: rgb(77, 212, 43);
+      }
+      .title p {
+        color: aqua;
+      }
+      #quiz-container {
+        border-color: #000000;
+      }
+      #timer-display {
+        position: relative;
+        height: 20px;
+        background-color: #333;
+        margin-bottom: 10px;
+      }
+      #timer-bar {
+        height: 100%;
+        background-color: red;
+        width: 100%;
+        transition: width 0.5s;
+      }
+      #timer-text {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        color: white;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="title">
+      <h1>Welcome Junior</h1>
+      <p>
+        This quiz contain 10 questions the first 6 MCS questions, and every
+        question have 30 sec to be answered.At the end of this quiz the total
+        note will be shown if passed or failed.
+      </p>
+    </div>
+    <!-- Quiz Container -->
+    <div id="quiz-container">
+      <!-- Header -->
+      <div id="quiz-header">
+        <h1 id="quiz-title"></h1>
+        <div id="progress-info">
+          <span id="question-counter">Question 1 of 10</span>
+          <div id="progress-bar">
+            <div id="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Area -->
+      <div id="question-area">
+        <div id="timer-display">
+          <div id="timer-bar"></div>
+          <span id="timer-text">30</span>
+        </div>
+
+        <h2 id="question-text"></h2>
+
+        <div id="answer-options">
+          <!-- Radio buttons generated dynamically -->
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div id="navigation">
+        <button id="prev-btn" disabled>Previous</button>
+        <button id="pause-btn">Pause</button>
+        <button id="next-btn" disabled>Next</button>
+      </div>
+
+      <!-- Score Display -->
+      <div id="score-display">
+        Score: <span id="current-score">0</span> /
+        <span id="total-questions">10</span> (<span id="score-percentage"
+          >0%</span
+        >)
+      </div>
+    </div>
+
+    <!-- Results Screen (initially hidden) -->
+    <div id="results-screen" style="display: none">
+      <h2>Quiz Complete!</h2>
+      <div id="final-score"></div>
+      <div id="detailed-results"></div>
+      <button id="restart-btn">Take Quiz Again</button>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
